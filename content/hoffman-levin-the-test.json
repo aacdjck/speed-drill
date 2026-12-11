@@ -1,0 +1,176 @@
+{
+  "category_id": "hoffman-levin-the-test",
+  "category_title": "Hoffman & Levin: The Test",
+  "answer_index_base": 0,
+  "question_count": 12,
+  "questions": [
+    {
+      "id": "hl-test-007",
+      "topic": "What a successful test would not show",
+      "question": "Which would a successful test NOT show, according to Part 3?",
+      "options": [
+        "That this math could be one useful map",
+        "That consciousness is the base of everything",
+        "That Levin's patterns are worth mapping",
+        "That the rule's calls held up on new readings"
+      ],
+      "answer_index": 1,
+      "why": "A success would not prove that consciousness is the base of everything. That's Hoffman's position, and the experiment can't reach that far. It could show this math could be one useful map, that Levin's patterns are worth mapping, and that the calls held up on new readings.",
+      "correct_answer": "That consciousness is the base of everything"
+    },
+    {
+      "id": "hl-test-002",
+      "topic": "Whose term Platonic space is",
+      "question": "Whose term is \"Platonic space\"?",
+      "options": [
+        "Hoffman's, for the machinery behind the headset",
+        "Both men's shared name for trace logic",
+        "A standard term from mathematics",
+        "Levin's, for a proposed space of patterns living things tap into"
+      ],
+      "answer_index": 3,
+      "why": "Levin calls it Platonic space: his proposal for a space of patterns that living things can tap into. It's his name and his proposal, not Hoffman's term and not a standard term from mathematics.",
+      "correct_answer": "Levin's, for a proposed space of patterns living things tap into"
+    },
+    {
+      "id": "hl-test-011",
+      "topic": "The pattern in the row of squares",
+      "question": "What pattern did the row of squares show?",
+      "options": [
+        "The signal stayed on one step most of the time",
+        "The signal climbed steadily and never came down",
+        "The signal jumped from low to high whenever it was medium",
+        "The signal never skipped the middle step"
+      ],
+      "answer_index": 3,
+      "why": "The signal never jumps straight from low to high and never drops straight from high to low; every time, it passes through medium on the way. It never skips the middle step.",
+      "correct_answer": "The signal never skipped the middle step"
+    },
+    {
+      "id": "hl-test-004",
+      "topic": "What the barn wall and paint splat stand for",
+      "question": "What did the barn wall with a target painted around the splat stand for?",
+      "options": [
+        "Calling a result before it happens",
+        "Levin's train-then-sort test",
+        "Closing the loop between math and cells",
+        "Matching a rule to the readings it was built from"
+      ],
+      "answer_index": 3,
+      "why": "Painting the target around the splat after the throw stands for matching a rule to the readings it was built from: bullseye every time, but it tells you nothing about the aim. A real test paints the target before the throw.",
+      "correct_answer": "Matching a rule to the readings it was built from"
+    },
+    {
+      "id": "hl-test-009",
+      "topic": "Levin's own version of a fair test",
+      "question": "What is Levin's own version of a fair test, as described on the podcast?",
+      "options": [
+        "Fit the math to all the data, then report the match",
+        "Let the math run on its own and see if it settles into one neighborhood",
+        "Add another circle whenever the match slips",
+        "Train the math on cases with known answers, then let it sort cases it has never seen"
+      ],
+      "answer_index": 3,
+      "why": "Levin's own version, from the podcast: first train the math on cases where you already know the answer, then let it sort cases it has never seen. If it sorts those correctly, that's a call made in advance, and it could have gone wrong.",
+      "correct_answer": "Train the math on cases with known answers, then let it sort cases it has never seen"
+    },
+    {
+      "id": "hl-test-001",
+      "topic": "What makes a test rather than a match",
+      "question": "In the toy example, what makes \"lock the bags and write the call down first\" a test rather than a match?",
+      "options": [
+        "The bags were filled by counting the readings we already had",
+        "The rule has only a handful of knobs",
+        "The call could turn out wrong on new readings",
+        "The readings were checked at regular intervals"
+      ],
+      "answer_index": 2,
+      "why": "A test makes a call that could turn out wrong on new readings. Filling the bags by counting the readings we already had is the match itself. Having only a handful of knobs helps, but it doesn't make a match a test, and checking at regular intervals is just the setup.",
+      "correct_answer": "The call could turn out wrong on new readings"
+    },
+    {
+      "id": "hl-test-012",
+      "topic": "What the astronomers' circles on circles showed",
+      "question": "What did the astronomers' circles on circles show?",
+      "options": [
+        "A call made in advance is the strongest evidence",
+        "Planets move in neighborhoods",
+        "A rule that matches well can still rest on a wrong idea",
+        "Matching is impossible without a computer"
+      ],
+      "answer_index": 2,
+      "why": "The circles on circles matched the sky quite well, and another circle could always be added, but the idea behind it was wrong. A rule that matches well can still rest on a wrong idea.",
+      "correct_answer": "A rule that matches well can still rest on a wrong idea"
+    },
+    {
+      "id": "hl-test-006",
+      "topic": "What goes into the living system in the flip side",
+      "question": "In the flip-side experiment, what goes into the living system?",
+      "options": [
+        "The bags filled from the xenobot's readings",
+        "Readings from a second xenobot",
+        "A sorted list of two kinds of cells",
+        "A string of steps produced by the math running on its own"
+      ],
+      "answer_index": 3,
+      "why": "In the flip side, Hoffman's math goes into the living thing: the marble bags run on their own and produce a long string of steps, which Levin turns into something a living thing can receive.",
+      "correct_answer": "A string of steps produced by the math running on its own"
+    },
+    {
+      "id": "hl-test-003",
+      "topic": "Where the xenobot readings sit in the headset picture",
+      "question": "In the headset picture used in Part 2, where do the xenobot readings sit?",
+      "options": [
+        "On the display",
+        "Behind the display, as part of the machinery",
+        "Inside the marble bags",
+        "Outside the headset, beside the hidden states"
+      ],
+      "answer_index": 0,
+      "why": "The xenobot's readings go on the display. Hoffman's math is the guess at the machinery behind the display.",
+      "correct_answer": "On the display"
+    },
+    {
+      "id": "hl-test-010",
+      "topic": "What each man lacks in Why now",
+      "question": "In the \"Why now\" segment, what does each man lack?",
+      "options": [
+        "Levin lacks readings; Hoffman lacks a map",
+        "Levin lacks a map; Hoffman lacks readings from living things",
+        "Both lack an AI to fit the data",
+        "Both lack a shared picture of minds"
+      ],
+      "answer_index": 1,
+      "why": "Levin has readings from living things, but no map. Hoffman has a map, or at least a candidate for one, but no readings from living things.",
+      "correct_answer": "Levin lacks a map; Hoffman lacks readings from living things"
+    },
+    {
+      "id": "hl-test-005",
+      "topic": "Which step is our teaching addition",
+      "question": "Which step did the video call \"our teaching addition,\" not Hoffman and Levin's stated plan?",
+      "options": [
+        "Sorting cells into neighborhoods",
+        "Locking the rule and writing the call down in advance",
+        "Sending a walk from the math into living cells",
+        "Building a visualizer"
+      ],
+      "answer_index": 1,
+      "why": "Locking the rule and writing the call down in advance is our teaching addition. Levin's own version is to train on known cases, then sort unseen ones.",
+      "correct_answer": "Locking the rule and writing the call down in advance"
+    },
+    {
+      "id": "hl-test-008",
+      "topic": "Why the marble bags are ordinary statistics",
+      "question": "Why are the three marble bags called \"ordinary statistics\"?",
+      "options": [
+        "They use Levin's checklist of things minds can do",
+        "They include neighborhoods inside neighborhoods",
+        "Anyone could fill them without Hoffman's math",
+        "They were built by an AI"
+      ],
+      "answer_index": 2,
+      "why": "The bags are ordinary statistics because anyone could fill them, and they don't need Hoffman's math at all. The layered version, neighborhoods inside neighborhoods, is where his math is meant to do work that simple bags can't.",
+      "correct_answer": "Anyone could fill them without Hoffman's math"
+    }
+  ]
+}
