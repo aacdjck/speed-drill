@@ -27,6 +27,9 @@ const howCells = JSON.parse(
 const howDefends = JSON.parse(
   fs.readFileSync(path.join(root, "content/how-the-body-defends-itself.json"), "utf8")
 );
+const hlTest = JSON.parse(
+  fs.readFileSync(path.join(root, "content/hoffman-levin-the-test.json"), "utf8")
+);
 
 const EXISTING_SHA256 = {
   "frontier-bank": "56b359215874b59dee8df00158c4c13b404664152b262d013b3f697f88737a27",
@@ -234,6 +237,7 @@ test("new category is in the same list and Frontier stays the default", () => {
       "how_food",
       "how_cells",
       "how_defends",
+      "hl_test",
       "math_2digit",
       "add_3mix",
       "fractions",
@@ -251,6 +255,7 @@ test("new category is in the same list and Frontier stays the default", () => {
   assert.equal(options.find((option) => option.value === "how_food").label, "How food becomes you (rotated)");
   assert.equal(options.find((option) => option.value === "how_cells").label, "How cells talk to each other (rotated)");
   assert.equal(options.find((option) => option.value === "how_defends").label, "How the body defends itself (rotated)");
+  assert.equal(options.find((option) => option.value === "hl_test").label, "Hoffman &amp; Levin: The Test (rotated)");
   assert.match(html, /deckKey:\s*"frontier"/);
   assert.match(html, /<option value="20" selected>20s<\/option>/);
   assert.match(html, /<option value="20" selected>20<\/option>/);
@@ -278,7 +283,11 @@ test("new category is in the same list and Frontier stays the default", () => {
   assert.match(html, /HOW_DEFENDS\.markShown\(prompt\)/);
   assert.match(html, /HOW_DEFENDS\.markResult\(state\.current\.prompt, ok\)/);
   assert.match(html, /explain: loadExplain\("how-defends-explain"\)/);
-  const storeKeys = ["FRONTIER_STORE_KEY", "MUSK_STORE_KEY", "HEALTH_STORE_KEY", "AI_COMPUTE_STORE_KEY", "FLATWORM_STORE_KEY", "HOW_DNA_STORE_KEY", "HOW_FOOD_STORE_KEY", "HOW_CELLS_STORE_KEY", "HOW_DEFENDS_STORE_KEY"].map(
+  assert.match(html, /generate: \(n\) => HL_TEST\.selectRound\(n\)/);
+  assert.match(html, /HL_TEST\.markShown\(prompt\)/);
+  assert.match(html, /HL_TEST\.markResult\(state\.current\.prompt, ok\)/);
+  assert.match(html, /explain: loadExplain\("hl-test-explain"\)/);
+  const storeKeys = ["FRONTIER_STORE_KEY", "MUSK_STORE_KEY", "HEALTH_STORE_KEY", "AI_COMPUTE_STORE_KEY", "FLATWORM_STORE_KEY", "HOW_DNA_STORE_KEY", "HOW_FOOD_STORE_KEY", "HOW_CELLS_STORE_KEY", "HOW_DEFENDS_STORE_KEY", "HL_TEST_STORE_KEY"].map(
     (name) => {
       const match = html.match(new RegExp(`const ${name} = "([^"]+)"`));
       assert.ok(match, name);
@@ -1261,6 +1270,146 @@ test("how-defends option order is shuffled and review Why uses the deck explanat
   const cellsPrompt = jsonScript("how-cells-talk-bank")[0][0];
   assert.equal(core.explainFor("how_cells", cellsPrompt), jsonScript("how-cells-talk-explain")[cellsPrompt]);
   assert.equal(core.explainFor("how_defends", "missing"), "");
+});
+
+test("hl-test bank has 12 unique four-choice items in mixed order, with no number answers", () => {
+  assert.equal(hlTest.answer_index_base, 0);
+  assert.equal(hlTest.category_id, "hoffman-levin-the-test");
+  assert.equal(hlTest.category_title, "Hoffman & Levin: The Test");
+  assert.equal(hlTest.question_count, 12);
+  assert.equal(hlTest.questions.length, 12);
+  const ids = new Set();
+  const prompts = new Set();
+  const indexCounts = [0, 0, 0, 0];
+  for (const question of hlTest.questions) {
+    assert.ok(question.id.startsWith("hl-test-"));
+    assert.ok(!ids.has(question.id), question.id);
+    ids.add(question.id);
+    assert.ok(question.topic.trim());
+    assert.ok(question.question.trim());
+    assert.ok(!prompts.has(question.question), question.question);
+    prompts.add(question.question);
+    assert.equal(question.options.length, 4);
+    assert.equal(new Set(question.options).size, 4);
+    assert.ok(question.answer_index >= 0 && question.answer_index <= 3);
+    assert.equal(question.options[question.answer_index], question.correct_answer);
+    assert.ok(question.why.trim());
+    assert.equal(/\d/.test(question.correct_answer), false, question.correct_answer);
+    assert.equal(/[$€£]/.test(question.options.join(" ")), false);
+    indexCounts[question.answer_index] += 1;
+  }
+  for (const count of indexCounts) assert.ok(count > 0);
+  const expected = Array.from({ length: 12 }, (_, i) => `hl-test-${String(i + 1).padStart(3, "0")}`);
+  const idList = hlTest.questions.map((question) => question.id);
+  assert.deepEqual([...idList].sort(), expected);
+  assert.notDeepEqual(idList, expected);
+});
+
+test("published hl-test deck matches the quiz answers and the final video wording", () => {
+  const bank = jsonScript("hl-test-bank");
+  const explain = jsonScript("hl-test-explain");
+  assert.equal(bank.length, 12);
+  assert.equal(Object.keys(explain).length, 12);
+  hlTest.questions.forEach((question, index) => {
+    assert.deepEqual(bank[index], siteItem(question));
+    assert.equal(bank[index][2].includes(bank[index][1]), false);
+    assert.equal(explain[question.question], question.why);
+  });
+  const byId = Object.fromEntries(hlTest.questions.map((question) => [question.id, question]));
+  assert.equal(byId["hl-test-001"].correct_answer, "The call could turn out wrong on new readings");
+  assert.equal(byId["hl-test-002"].correct_answer, "Levin's, for a proposed space of patterns living things tap into");
+  assert.equal(byId["hl-test-003"].correct_answer, "On the display");
+  assert.equal(byId["hl-test-004"].correct_answer, "Matching a rule to the readings it was built from");
+  assert.equal(byId["hl-test-005"].correct_answer, "Locking the rule and writing the call down in advance");
+  assert.match(byId["hl-test-005"].why, /train on known cases, then sort unseen ones/);
+  assert.equal(byId["hl-test-006"].correct_answer, "A string of steps produced by the math running on its own");
+  assert.equal(byId["hl-test-007"].correct_answer, "That consciousness is the base of everything");
+  assert.equal(byId["hl-test-008"].correct_answer, "Anyone could fill them without Hoffman's math");
+  assert.equal(
+    byId["hl-test-009"].correct_answer,
+    "Train the math on cases with known answers, then let it sort cases it has never seen"
+  );
+  assert.equal(byId["hl-test-010"].correct_answer, "Levin lacks a map; Hoffman lacks readings from living things");
+  assert.equal(byId["hl-test-011"].correct_answer, "The signal never skipped the middle step");
+  assert.equal(byId["hl-test-012"].correct_answer, "A rule that matches well can still rest on a wrong idea");
+  const all = JSON.stringify(bank) + JSON.stringify(explain);
+  assert.equal(/freeze/i.test(all), false);
+  assert.equal(/cancer/i.test(all), false);
+  assert.match(all, /our teaching addition/);
+  assert.match(all, /Platonic space/);
+});
+
+test("published hl-test category omits source-turn markers, transcript URLs, and private sidecars", () => {
+  const published = scriptBody("hl-test-bank") + scriptBody("hl-test-explain");
+  const dataset = fs.readFileSync(path.join(root, "content/hoffman-levin-the-test.json"), "utf8");
+  for (const blob of [published, dataset]) {
+    assert.equal(/source_turns/.test(blob), false);
+    assert.equal(/https?:\/\//.test(blob), false);
+    assert.equal(/transcript/i.test(blob), false);
+    assert.equal(/verification_source/.test(blob), false);
+  }
+});
+
+test("hl-test rotation covers the bank, shuffles questions, and keeps a separate memory", () => {
+  const bank = hlTest.questions.map(siteItem);
+  const seen = new Set();
+  const rotation = core.createHlTestRotation(bank, memoryStorage());
+  const first = rotation.selectRound(12).map((item) => item[0]);
+  const again = core.createHlTestRotation(bank, memoryStorage()).selectRound(12).map((item) => item[0]);
+  assert.equal(first.length, 12);
+  assert.equal(new Set(first).size, 12);
+  assert.notDeepEqual(first, again);
+  for (let round = 0; round < 6; round++) {
+    const items = rotation.selectRound(8);
+    assert.equal(items.length, 8);
+    const prompts = items.map((item) => item[0]);
+    assert.equal(new Set(prompts).size, 8);
+    for (const item of items) {
+      assert.equal(bank.some((entry) => entry[0] === item[0] && entry[1] === item[1]), true);
+      rotation.markShown(item[0]);
+      rotation.markResult(item[0], false);
+      seen.add(item[0]);
+    }
+  }
+  assert.equal(seen.size, 12);
+  const twenty = core.createHlTestRotation(bank, memoryStorage()).selectRound(20);
+  assert.equal(twenty.length, 12);
+
+  const otherBanks = [
+    jsonScript("frontier-bank"),
+    jsonScript("ai-compute-bank"),
+    jsonScript("flatworm-bank"),
+    jsonScript("how-dna-bank"),
+    jsonScript("how-food-bank"),
+    jsonScript("how-cells-talk-bank"),
+    jsonScript("how-defends-bank"),
+  ];
+  for (const item of twenty) {
+    for (const other of otherBanks) {
+      assert.equal(other.some((entry) => entry[0] === item[0]), false);
+    }
+  }
+});
+
+test("hl-test option order is shuffled and review Why uses the deck explanation", () => {
+  const bank = hlTest.questions.map(siteItem);
+  const orders = new Set();
+  for (let i = 0; i < 24; i++) {
+    const options = core.cardOptions(bank[0], { items: [] });
+    assert.equal(options.length, 4);
+    assert.deepEqual([...options].sort(), [bank[0][1], ...bank[0][2]].sort());
+    assert.equal(options.filter((option) => option === bank[0][1]).length, 1);
+    orders.add(options.join("\n"));
+  }
+  assert.ok(orders.size > 1);
+  const explain = jsonScript("hl-test-explain");
+  core.DECKS = { hl_test: { explain } };
+  for (const question of hlTest.questions) {
+    const why = core.explainFor("hl_test", question.question);
+    assert.equal(why, question.why);
+    assert.ok(why.length > 0);
+  }
+  assert.equal(core.explainFor("hl_test", "missing"), "");
 });
 
 test("generated math, addition, and fraction decks still have the right answer", () => {
